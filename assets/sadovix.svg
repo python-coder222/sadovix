@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="50%" stop-color="#0e142c"/>
+      <stop offset="100%" stop-color="#060914"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38d6ff"/>
+      <stop offset="52%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#3ae8a8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#38d6ff" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#7c5cff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070b18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="58" ry="58" fill="url(#bg)" stroke="url(#accent)" stroke-width="3.5"/>
+  <circle cx="128" cy="128" r="102" fill="url(#glow)"/>
+  <circle cx="128" cy="128" r="82" fill="none" stroke="url(#accent)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="12 8"/>
+
+  <!-- Futuristic stylized S wave emblem -->
+  <path d="M 164 88 C 164 70, 96 68, 96 98 C 96 126, 162 126, 162 158 C 162 188, 94 186, 94 166" fill="none" stroke="url(#accent)" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="176" cy="72" r="9" fill="#3ae8a8"/>
+</svg>

@@ -1,0 +1,7 @@
+edge-tts
+google-genai
+requests
+mss
+Pillow
+playsound==1.2.2
+pyinstaller

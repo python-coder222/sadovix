@@ -1,0 +1,4 @@
+edge-tts
+python-xlib
+websockets
+google-genai

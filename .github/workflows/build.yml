@@ -1,0 +1,38 @@
+name: Build Linux .deb and Windows .exe
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+jobs:
+  build-linux-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build .deb package
+        run: |
+          chmod +x build_deb.sh
+          ./build_deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sadovix-Linux-DEB
+          path: dist/*.deb
+
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies & build Sadovix.exe
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-windows.txt
+          pyinstaller --noconfirm --onefile --windowed --name Sadovix windows_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sadovix-Windows-EXE
+          path: dist/Sadovix.exe
