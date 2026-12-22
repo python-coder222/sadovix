@@ -1,38 +1,40 @@
-name: Build Linux .deb and Windows .exe
+name: Build Windows Installer
 
 on:
-  push:
-    branches: [ main ]
-    tags: [ "v*" ]
   workflow_dispatch:
+  push:
+    tags:
+      - "v*"
 
 jobs:
-  build-linux-deb:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build .deb package
-        run: |
-          chmod +x build_deb.sh
-          ./build_deb.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Sadovix-Linux-DEB
-          path: dist/*.deb
-
-  build-windows-exe:
+  build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install dependencies & build Sadovix.exe
+          python-version: "3.11"
+
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-windows.txt
-          pyinstaller --noconfirm --onefile --windowed --name Sadovix windows_app.py
-      - uses: actions/upload-artifact@v4
+          pip install -r requirements-windows.txt pyinstaller
+
+      - name: Build onedir app
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name Sadovix --add-data "assets;assets" windows_app.py
+
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: Sadovix-Windows-EXE
-          path: dist/Sadovix.exe
+          name: Sadovix-Windows-Setup
+          path: dist-installer\Sadovix-Setup.exe
